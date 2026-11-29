@@ -1,6 +1,6 @@
 # ServeNest 🏠🔧
 
-> A full-stack home services web app connecting homeowners with skilled professionals — similar to Urban Company.
+> A static front-end prototype for exploring a home-services marketplace concept.
 
 ![ServeNest](https://img.shields.io/badge/ServeNest-Home%20Services-1A5276?style=for-the-badge)
 ![HTML](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
@@ -14,9 +14,9 @@
 
 ## 📌 About The Project
 
-**ServeNest** bridges the gap between homeowners and skilled workers (plumbers, electricians, carpenters, painters, and more) in tier-2 and tier-3 cities across Karnataka — an underserved market that platforms like Urban Company don't fully cover.
+**ServeNest** demonstrates how homeowners could discover service workers in Karnataka. It is hosted on GitHub Pages and has no backend, database, real authentication, worker verification, messaging, or payment processing.
 
-Users can search and book workers nearby, workers can manage their profiles and apply for jobs, and admins can oversee the entire platform.
+The included profiles, phone numbers, prices, ratings, and reviews are sample data. Guest visitors can browse and filter the catalogue; account and booking interactions are local demonstrations only.
 
 ---
 
@@ -26,25 +26,18 @@ Users can search and book workers nearby, workers can manage their profiles and 
 - Register and login with location details
 - Browse and filter workers by service, city, and availability
 - View detailed worker profiles with ratings and reviews
-- Book a worker instantly with date, time, and address
-- Post a job and receive applications from workers
-- Rate and review workers after service completion
-- Cancel bookings and manage booking history
+- Try a simulated booking with date, time, and address
+- Try demo job posting, reviews, and booking history
 
 ### 🔧 For Workers
 - Register with skill, experience, price, and location
 - Toggle availability status (Available / Busy)
-- View and manage incoming bookings
-- Apply to jobs posted by users
-- Receive ratings and reviews from customers
+- Try the worker dashboard, bookings, and job application flows
+- View demo ratings and reviews
 - Update profile details anytime
 
-### 🛡️ For Admin
-- View platform-wide stats (users, workers, bookings, jobs)
-- Browse and search all registered workers and users
-- Filter bookings by status
-- Remove workers or users from the platform
-- View all posted jobs with applicant counts
+### 🛡️ Admin interface
+- An admin dashboard mock-up is included, but there is no secure admin authentication or production admin access.
 
 ---
 
@@ -54,9 +47,9 @@ Users can search and book workers nearby, workers can manage their profiles and 
 |---|---|
 | HTML5 | Page structure and layout |
 | CSS3 | Styling, responsive design, animations |
-| JavaScript (ES6+) | App logic, DOM manipulation, API calls |
-| localStorage | Data persistence (users, bookings, reviews) |
-| sessionStorage | Session management (login state) |
+| JavaScript (ES6+) | App logic and DOM interactions |
+| localStorage | Demo data in the current browser only |
+| sessionStorage | Temporary demo sign-in state in the current browser |
 
 ---
 
@@ -65,7 +58,7 @@ Users can search and book workers nearby, workers can manage their profiles and 
 ```
 servenest/
 ├── index.html              ← Home page with search and service categories
-├── login.html              ← Register / Login for all 3 roles
+├── login.html              ← Demo registration and login for users and workers
 ├── user-dashboard.html     ← User: browse, book, post jobs, my bookings
 ├── worker-dashboard.html   ← Worker: profile, job alerts, bookings, reviews
 ├── admin-dashboard.html    ← Admin: view all users, workers, bookings
@@ -88,11 +81,11 @@ git clone https://github.com/Pavan132312/servenest.git
 3. Install the **Live Server** extension
 4. Right-click `index.html` → **Open with Live Server**
 
-### Admin Login
-```
-Email:    admin@servenest.com
-Password: admin123
-```
+### Important limitations
+- GitHub Pages serves static files. Each visitor has separate browser storage, so accounts, workers, bookings, and jobs do not sync between visitors or devices.
+- Passwords are stored in browser storage in this prototype. Do not use real credentials or personal information.
+- Booking and payment actions do not contact workers or process payments. Do not treat the sample profiles, ratings, or prices as real or verified.
+- Real deployment requires a backend with secure authentication, shared storage, worker verification, and booking notifications. Client-side role checks are not security controls.
 
 ---
 
@@ -112,10 +105,9 @@ Password: admin123
 
 ## 💡 Key Highlights
 
-- **No backend or database required** — fully runs in the browser using localStorage
-- **Role-based access control** — Users, Workers, and Admin see different dashboards
-- **Real-time rating system** — Reviews update worker ratings instantly
-- **Job board** — Users post jobs, workers apply — two-way marketplace
+- **Static demo** — runs in the browser using localStorage
+- **Demo roles** — User and Worker views are available for interaction
+- **Demo ratings and job board** — activity stays in the current browser
 - **Mobile responsive** — Works on all screen sizes
 
 ---

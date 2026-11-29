@@ -37,9 +37,6 @@
           Login →
         </button>
 
-        <div style="text-align:center; margin-top:1.25rem; font-size:13px; color:var(--text-secondary)">
-          Admin login: <strong>admin@servenest.com</strong> / <strong>admin123</strong>
-        </div>
       </div>
 
       <!-- ── REGISTER FORM ── -->
@@ -173,14 +170,6 @@
       const password = document.getElementById("login-password").value.trim();
 
       if (!email || !password) { showToast("Please fill in all fields", "error"); return; }
-
-      // Admin check
-      if (email === "admin@servenest.com" && password === "admin123") {
-        setCurrentUser({ id: "admin", name: "Admin", email, role: "admin" });
-        showToast("Welcome Admin!");
-        setTimeout(() => window.location.href = "admin-dashboard.html", 800);
-        return;
-      }
 
       // Check registered users
       const users = getUsers();

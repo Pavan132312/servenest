@@ -19,16 +19,16 @@
     <!-- SIDEBAR -->
     <aside class="sidebar">
       <div class="sidebar-user">
-        <div class="name" id="sidebar-name">Loading...</div>
+        <div class="name" id="sidebar-name">Browse as guest</div>
         <div class="role">📍 <span id="sidebar-location"></span></div>
       </div>
       <ul class="sidebar-menu">
         <li><a href="#" class="active" onclick="showTab('browse')">🔍 Browse Workers</a></li>
-        <li><a href="#" onclick="showTab('postjob')">📋 Post a Job</a></li>
-        <li><a href="#" onclick="showTab('mybookings')">📅 My Bookings</a></li>
-        <li><a href="#" onclick="showTab('myjobs')">💼 My Posted Jobs</a></li>
-        <li><a href="#" onclick="showTab('profile')">👤 My Profile</a></li>
-        <li><a href="#" onclick="logout()" style="color:#ff6b6b">🚪 Logout</a></li>
+        <li data-member-only hidden><a href="#" onclick="showTab('postjob')">📋 Post a Job</a></li>
+        <li data-member-only hidden><a href="#" onclick="showTab('mybookings')">📅 My Bookings</a></li>
+        <li data-member-only hidden><a href="#" onclick="showTab('myjobs')">💼 My Posted Jobs</a></li>
+        <li data-member-only hidden><a href="#" onclick="showTab('profile')">👤 My Profile</a></li>
+        <li data-member-only hidden><a href="#" onclick="logout()" style="color:#ff6b6b">🚪 Logout</a></li>
       </ul>
     </aside>
 
@@ -39,7 +39,11 @@
       <div id="tab-browse">
         <div class="page-header">
           <h2>Browse Workers</h2>
-          <p>Find the right skilled worker for your job</p>
+          <p>Explore the sample worker catalogue</p>
+        </div>
+
+        <div class="card" style="margin-bottom:1rem">
+          <p>You can browse without an account. Sign in to try demo booking and job posting flows. Profiles and activity are local to this browser; no worker is contacted.</p>
         </div>
 
         <div class="filter-bar">
@@ -59,11 +63,11 @@
           </div>
           <div class="form-group">
             <label>Location</label>
-            <select id="filter-location" onchange="applyFilters()">
-              <option value="">All Cities</option>
-              <option>Bengaluru</option>
-              <option>Mysuru</option>
-            </select>
+            <input id="filter-location" type="text" list="worker-cities" placeholder="All cities" oninput="applyFilters()">
+            <datalist id="worker-cities">
+              <option value="Bengaluru"></option>
+              <option value="Mysuru"></option>
+            </datalist>
           </div>
           <div class="form-group">
             <label>Availability</label>
@@ -269,44 +273,62 @@
 
     // ── INIT ──
     window.onload = function () {
-      currentUser = requireAuth("user");
-      if (!currentUser) return;
+      const signedInUser = getCurrentUser();
+      if (signedInUser && signedInUser.role !== "user") {
+        window.location.href = "index.html";
+        return;
+      }
+      currentUser = signedInUser;
 
-      document.getElementById("sidebar-name").textContent = currentUser.name;
-      document.getElementById("sidebar-location").textContent = currentUser.location || "";
+      if (currentUser) {
+        document.getElementById("sidebar-name").textContent = currentUser.name;
+        document.getElementById("sidebar-location").textContent = currentUser.location || "";
+        document.querySelectorAll("[data-member-only]").forEach(item => item.hidden = false);
+      } else {
+        document.getElementById("sidebar-location").textContent = "Public catalogue";
+        document.querySelectorAll("[data-member-only]").forEach(item => item.hidden = true);
+      }
 
-      // Pre-fill profile
-      document.getElementById("profile-name").value    = currentUser.name;
-      document.getElementById("profile-phone").value   = currentUser.phone || "";
-      document.getElementById("profile-address").value = currentUser.address || "";
-      if (currentUser.location) document.getElementById("profile-location").value = currentUser.location;
+      if (currentUser) {
+        // Pre-fill profile
+        document.getElementById("profile-name").value    = currentUser.name;
+        document.getElementById("profile-phone").value   = currentUser.phone || "";
+        document.getElementById("profile-address").value = currentUser.address || "";
+        if (currentUser.location) document.getElementById("profile-location").value = currentUser.location;
 
-      const av = document.getElementById("profile-avatar");
-      av.textContent = getInitials(currentUser.name);
-      av.style.background = getAvatarColor(currentUser.name);
-      document.getElementById("profile-name-display").textContent = currentUser.name;
+        const av = document.getElementById("profile-avatar");
+        av.textContent = getInitials(currentUser.name);
+        av.style.background = getAvatarColor(currentUser.name);
+        document.getElementById("profile-name-display").textContent = currentUser.name;
+      }
 
       // Check URL params for search
       const params = new URLSearchParams(window.location.search);
       if (params.get("service")) document.getElementById("filter-service").value = params.get("service");
       if (params.get("location")) document.getElementById("filter-location").value = params.get("location");
 
-      // Pre-fill booking name & address
-      document.getElementById("book-name").value    = currentUser.name;
-      document.getElementById("book-address").value = currentUser.address || "";
+      if (currentUser) {
+        // Pre-fill booking details for a signed-in demo user
+        document.getElementById("book-name").value    = currentUser.name;
+        document.getElementById("book-address").value = currentUser.address || "";
+      }
 
-      // Set min date to today
+      // Set date controls to today for signed-in demo flows
       const today = new Date().toISOString().split("T")[0];
-      document.getElementById("book-date").min  = today;
+      document.getElementById("book-date").min = today;
       document.getElementById("book-date").value = today;
-      document.getElementById("job-date").min   = today;
-      document.getElementById("job-date").value  = today;
+      document.getElementById("job-date").min = today;
+      document.getElementById("job-date").value = today;
 
       loadWorkers();
     };
 
     // ── TABS ──
     function showTab(tab) {
+      if (!currentUser && tab !== "browse") {
+        window.location.href = "login.html";
+        return;
+      }
       ["browse","postjob","mybookings","myjobs","profile"].forEach(t => {
         document.getElementById("tab-" + t).style.display = t === tab ? "block" : "none";
       });
@@ -327,12 +349,12 @@
     function applyFilters() {
       let workers = getWorkers();
       const service   = document.getElementById("filter-service").value;
-      const location  = document.getElementById("filter-location").value;
+      const location  = document.getElementById("filter-location").value.trim().toLocaleLowerCase();
       const available = document.getElementById("filter-available").value;
       const sort      = document.getElementById("filter-sort").value;
 
       if (service)   workers = workers.filter(w => w.service === service);
-      if (location)  workers = workers.filter(w => w.location === location);
+      if (location)  workers = workers.filter(w => w.location.toLocaleLowerCase() === location);
       if (available) workers = workers.filter(w => w.available === true);
 
       if (sort === "rating")     workers.sort((a,b) => b.rating - a.rating);
@@ -376,7 +398,10 @@
             <div style="display:flex;gap:6px;align-items:center">
               <span class="badge ${w.available ? 'badge-green' : 'badge-red'}">${w.available ? "Available" : "Busy"}</span>
               <button class="btn btn-sm btn-outline" onclick="window.location.href='worker-profile.html?id=${w.id}'">View</button>
-              ${w.available ? `<button class="btn btn-sm btn-primary" onclick="openBooking(${w.id})">Book</button>` : ""}
+              ${w.available ? (currentUser
+                ? `<button class="btn btn-sm btn-primary" onclick="openBooking(${w.id})">Book</button>`
+                : `<button class="btn btn-sm btn-primary" onclick="window.location.href='login.html'">Sign in to book</button>`)
+                : ""}
             </div>
           </div>
         </div>
@@ -385,6 +410,7 @@
 
     // ── BOOKING ──
     function openBooking(workerId) {
+      if (!currentUser) { window.location.href = "login.html"; return; }
       const w = getWorkers().find(w => w.id === workerId);
       if (!w) return;
       selectedWorkerId = workerId;
@@ -398,6 +424,7 @@
     }
 
     function confirmBooking() {
+      if (!currentUser) { window.location.href = "login.html"; return; }
       const name    = document.getElementById("book-name").value.trim();
       const date    = document.getElementById("book-date").value;
       const time    = document.getElementById("book-time").value;

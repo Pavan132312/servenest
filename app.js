@@ -64,7 +64,13 @@ function saveReviews(reviews) {
 
 /* ── SESSION ── */
 function getCurrentUser() {
-  return JSON.parse(sessionStorage.getItem("sn_current_user") || "null");
+  const user = JSON.parse(sessionStorage.getItem("sn_current_user") || "null");
+  // A browser-stored admin role cannot be secured in this static prototype.
+  if (user?.role === "admin") {
+    sessionStorage.removeItem("sn_current_user");
+    return null;
+  }
+  return user;
 }
 
 function setCurrentUser(user) {
