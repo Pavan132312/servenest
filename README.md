@@ -1,130 +1,87 @@
-# ServeNest 🏠🔧
+# ServeNest
 
-> A static front-end prototype for exploring a home-services marketplace concept.
+ServeNest is a home services marketplace built with React, Python/FastAPI, and MySQL. The root HTML files are the earlier GitHub Pages prototype; the new full-stack application lives in `frontend/` and `backend/`.
 
-![ServeNest](https://img.shields.io/badge/ServeNest-Home%20Services-1A5276?style=for-the-badge)
-![HTML](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+## Stack
 
-## 🔗 Live Demo
-**[https://Pavan132312.github.io/servenest](https://Pavan132312.github.io/servenest)**
+- React + Vite frontend
+- FastAPI backend (Python 3.11+)
+- MySQL 8.4 LTS with SQLAlchemy and Alembic
+- Opaque server-side sessions; passwords hashed with Argon2id
 
----
+## Run locally (Windows PowerShell)
 
-## 📌 About The Project
+Install Python 3.11+, Node.js, and Docker Desktop with Docker Compose. From the repository root:
 
-**ServeNest** demonstrates how homeowners could discover service workers in Karnataka. It is hosted on GitHub Pages and has no backend, database, real authentication, worker verification, messaging, or payment processing.
-
-The included profiles, phone numbers, prices, ratings, and reviews are sample data. Guest visitors can browse and filter the catalogue; account and booking interactions are local demonstrations only.
-
----
-
-## ✨ Features
-
-### 🏠 For Users
-- Register and login with location details
-- Browse and filter workers by service, city, and availability
-- View detailed worker profiles with ratings and reviews
-- Try a simulated booking with date, time, and address
-- Try demo job posting, reviews, and booking history
-
-### 🔧 For Workers
-- Register with skill, experience, price, and location
-- Toggle availability status (Available / Busy)
-- Try the worker dashboard, bookings, and job application flows
-- View demo ratings and reviews
-- Update profile details anytime
-
-### 🛡️ Admin interface
-- An admin dashboard mock-up is included, but there is no secure admin authentication or production admin access.
-
----
-
-## 🛠️ Tech Stack
-
-| Technology | Usage |
-|---|---|
-| HTML5 | Page structure and layout |
-| CSS3 | Styling, responsive design, animations |
-| JavaScript (ES6+) | App logic and DOM interactions |
-| localStorage | Demo data in the current browser only |
-| sessionStorage | Temporary demo sign-in state in the current browser |
-
----
-
-## 📁 Project Structure
-
-```
-servenest/
-├── index.html              ← Home page with search and service categories
-├── login.html              ← Demo registration and login for users and workers
-├── user-dashboard.html     ← User: browse, book, post jobs, my bookings
-├── worker-dashboard.html   ← Worker: profile, job alerts, bookings, reviews
-├── admin-dashboard.html    ← Admin: view all users, workers, bookings
-├── worker-profile.html     ← Public worker profile with ratings and Book Now
-├── bookings.html           ← Standalone bookings page with filter tabs
-├── style.css               ← Complete styling for all pages
-└── app.js                  ← All data, storage helpers, and utility functions
+```powershell
+Copy-Item .env.example .env
+Copy-Item backend/.env.example backend/.env
 ```
 
----
+Create a root `.env` file (used by Compose) with separate strong local database passwords:
 
-## 🚀 Getting Started
-
-### Run Locally
-1. Clone the repository:
-```bash
-git clone https://github.com/Pavan132312/servenest.git
+```dotenv
+MYSQL_PASSWORD=replace-with-a-strong-local-password
+MYSQL_ROOT_PASSWORD=replace-with-a-different-strong-local-password
 ```
-2. Open the folder in VS Code
-3. Install the **Live Server** extension
-4. Right-click `index.html` → **Open with Live Server**
 
-### Important limitations
-- GitHub Pages serves static files. Each visitor has separate browser storage, so accounts, workers, bookings, and jobs do not sync between visitors or devices.
-- Passwords are stored in browser storage in this prototype. Do not use real credentials or personal information.
-- Booking and payment actions do not contact workers or process payments. Do not treat the sample profiles, ratings, or prices as real or verified.
-- Real deployment requires a backend with secure authentication, shared storage, worker verification, and booking notifications. Client-side role checks are not security controls.
+Edit `backend/.env`: set `APP_SECRET_KEY` to a random value of at least 32 characters, and set the password in `DATABASE_URL` to exactly the value of `MYSQL_PASSWORD`. Do not commit either `.env` file.
 
----
+Start MySQL and the API:
 
-## 📸 Pages Overview
+```powershell
+docker compose up -d mysql
+cd backend
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -e .
+alembic upgrade head
+uvicorn app.main:app --reload
+```
 
-| Page | Description |
-|---|---|
-| Home | Hero section, search bar, service categories, top workers |
-| Login / Register | Role-based registration for User, Worker |
-| User Dashboard | Browse workers, post jobs, manage bookings |
-| Worker Dashboard | Manage profile, view job alerts, track bookings |
-| Admin Dashboard | Platform overview and management |
-| Worker Profile | Public profile with reviews and Book Now button |
-| My Bookings | Full booking history with filter tabs |
+In another terminal, start React:
 
----
+```powershell
+cd frontend
+npm install
+npm run dev
+```
 
-## 💡 Key Highlights
+Open <http://127.0.0.1:5173>. Vite forwards `/api` requests to FastAPI on port 8000. API docs are available at <http://127.0.0.1:8000/api/docs> during development.
 
-- **Static demo** — runs in the browser using localStorage
-- **Demo roles** — User and Worker views are available for interaction
-- **Demo ratings and job board** — activity stays in the current browser
-- **Mobile responsive** — Works on all screen sizes
+To create the first administrator, run from `backend` after migration:
 
----
+```powershell
+py -m app.cli admin@example.com "ServeNest Admin"
+```
 
-## 👨‍💻 Author
+Do not expose an admin registration form. The command prompts for a unique strong password without echoing it to the terminal.
 
-**Pavan V**
-- GitHub: [@Pavan132312](https://github.com/Pavan132312)
-- Email: pavanv9980@gmail.com
-- LinkedIn: [linkedin.com/in/pavan-v-167057312](https://linkedin.com/in/pavan-v-167057312)
+## Included API flows
 
----
+- Register and sign in as a customer or professional
+- Browse approved professionals and filter by service and city
+- Request a booking, manage booking status, and review completed work
+- Customers post jobs; approved professionals see matching jobs and can apply
+- Admin reviews pending professional profiles
 
-## 📄 License
+All protected actions are authorized on the server and scoped to the signed-in account. Worker contact and job address data are withheld from public browse/feed responses.
 
-This project is open source and available under the [MIT License](LICENSE).
+## Security and production
 
----
+No application can be guaranteed “hack-proof.” This project uses safer defaults including Argon2id password hashes, HttpOnly server-side session cookies, session rotation, CSRF and Origin checks, login throttling, trusted host checks, and role/ownership checks in API handlers. It still needs a security review, monitoring, backups, and operational controls before handling real customers or payments.
 
-⭐ If you found this project helpful, please give it a star on GitHub!
+For production, set `APP_ENV=production`, `COOKIE_SECURE=true`, a strong unique `APP_SECRET_KEY`, the deployed site origin, and an exact comma-separated `TRUSTED_HOSTS` list. Serve behind HTTPS, use a managed or otherwise secured MySQL service, restrict database network access to the API, and run Alembic migrations as a deployment step. Keep secrets in the backend host’s secret manager, never in GitHub Pages or the React bundle. In production FastAPI serves the built frontend and API from one origin.
+
+GitHub Pages only serves static files; it cannot run this Python API or protect database credentials. The existing URL <https://pavan132312.github.io/servenest> remains the static prototype until a backend-capable host is configured and the domain is pointed at the full-stack deployment.
+
+## Repository layout
+
+```text
+frontend/       React UI and Vite configuration
+backend/app/    FastAPI application, API routes, models and security
+backend/migrations/  Alembic migration environment and initial schema
+*.html          Earlier static prototype pages
+app.js          Earlier prototype behavior
+style.css       Earlier prototype styling
+```
