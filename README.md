@@ -52,6 +52,16 @@ Open <http://127.0.0.1:5173>. Vite forwards `/api` requests to FastAPI on port 8
 
 The SQLAlchemy install above uses its supported pure-Python fallback so it also works where Windows Application Control blocks downloaded native extensions.
 
+To install development checks and run the API integration suite from `backend`:
+
+```powershell
+$env:DISABLE_SQLALCHEMY_CEXT = "1"
+pip install --no-binary=sqlalchemy -e ".[dev]"
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+The API tests use a temporary SQLite database and do not modify the configured MySQL database.
+
 To create the first administrator, run from `backend` after migration:
 
 ```powershell
