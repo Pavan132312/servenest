@@ -10,150 +10,150 @@
 
   <!-- NAVBAR -->
   <nav class="navbar">
-    <div class="navbar-brand">Serve<span>Nest</span></div>
+    <a class="navbar-brand" href="index.html" aria-label="ServeNest home"><span class="brand-mark">S</span><span>ServeNest</span></a>
     <div class="navbar-links" id="nav-user">
-      <a href="login.html">Login</a>
-      <a href="login.html" class="btn-nav">Register</a>
+      <a href="#services">Services</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="login.html">Sign in</a>
+      <a href="login.html?tab=register" class="btn-nav">Create account</a>
     </div>
   </nav>
 
   <!-- HERO -->
   <section class="hero">
-    <h1>Find Skilled Workers<br><span>Near You</span></h1>
-    <p>Browse sample plumber, electrician, carpenter, painter and other worker profiles from Karnataka.</p>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> LOCAL SERVICES, MADE SIMPLE</div>
+        <h1>Find the right help<br><span>for your home.</span></h1>
+        <p>Explore sample worker profiles, compare services and prices, and find the right fit for your next home project.</p>
 
-    <div class="search-bar">
-      <select id="search-service">
-        <option value="">All Services</option>
-        <option>Plumber</option>
-        <option>Electrician</option>
-        <option>Carpenter</option>
-        <option>Painter</option>
-        <option>Cleaning</option>
-        <option>AC Repair</option>
-        <option>Mason</option>
-        <option>Gardener</option>
-      </select>
-      <input type="text" id="search-location" placeholder="Enter your location (e.g. Bengaluru)">
-      <button class="btn btn-primary" onclick="searchWorkers()">🔍 Search</button>
+        <form class="search-bar" onsubmit="searchWorkers(event)">
+          <label class="search-field">
+            <span>Service</span>
+            <select id="search-service" aria-label="Choose a service">
+              <option value="">All services</option>
+              <option>Plumber</option>
+              <option>Electrician</option>
+              <option>Carpenter</option>
+              <option>Painter</option>
+              <option>Cleaning</option>
+              <option>AC Repair</option>
+              <option>Mason</option>
+              <option>Gardener</option>
+            </select>
+          </label>
+          <label class="search-field search-location">
+            <span>City</span>
+            <input type="text" id="search-location" list="service-cities" placeholder="Bengaluru or Mysuru" aria-label="Enter a city">
+            <datalist id="service-cities"><option value="Bengaluru"></option><option value="Mysuru"></option></datalist>
+          </label>
+          <button class="btn btn-primary search-submit" type="submit"><span aria-hidden="true">⌕</span> Search workers</button>
+        </form>
+        <div class="hero-caption"><span aria-hidden="true">✦</span> Browse the demo catalogue without creating an account.</div>
+      </div>
+
+      <div class="hero-visual" role="img" aria-label="Illustration representing sample home services">
+        <div class="visual-orbit orbit-one"></div>
+        <div class="visual-orbit orbit-two"></div>
+        <div class="visual-home"><span>⌂</span></div>
+        <div class="service-float service-float-one"><span>🔧</span><span>Plumbing</span></div>
+        <div class="service-float service-float-two"><span>⚡</span><span>Electrical</span></div>
+        <div class="service-float service-float-three"><span>🧹</span><span>Cleaning</span></div>
+        <div class="visual-profile-card">
+          <div class="visual-avatar">SN</div>
+          <div><span class="visual-label">SAMPLE CATALOGUE</span><strong>Explore local services</strong><small>Profiles and prices are examples</small></div>
+          <span class="visual-arrow" aria-hidden="true">↗</span>
+        </div>
+        <div class="visual-sparkle sparkle-one">✦</div><div class="visual-sparkle sparkle-two">✧</div>
+      </div>
     </div>
   </section>
 
   <!-- SERVICE CATEGORIES -->
-  <section class="services-section">
-    <h2 class="section-title">Browse by Service</h2>
-    <p class="section-subtitle">Tap a category to find available workers instantly</p>
+  <section class="services-section" id="services">
+    <div class="section-heading">
+      <div><span class="section-kicker">EXPLORE THE CATALOGUE</span><h2 class="section-title">Browse by service</h2></div>
+      <p class="section-subtitle">Choose a category to see sample profiles for your home.</p>
+    </div>
     <div class="services-grid">
-      <div class="service-card" onclick="goToService('Plumber')">
-        <span class="icon">🔧</span><p>Plumber</p>
-      </div>
-      <div class="service-card" onclick="goToService('Electrician')">
-        <span class="icon">⚡</span><p>Electrician</p>
-      </div>
-      <div class="service-card" onclick="goToService('Carpenter')">
-        <span class="icon">🪚</span><p>Carpenter</p>
-      </div>
-      <div class="service-card" onclick="goToService('Painter')">
-        <span class="icon">🖌️</span><p>Painter</p>
-      </div>
-      <div class="service-card" onclick="goToService('Cleaning')">
-        <span class="icon">🧹</span><p>Cleaning</p>
-      </div>
-      <div class="service-card" onclick="goToService('AC Repair')">
-        <span class="icon">❄️</span><p>AC Repair</p>
-      </div>
-      <div class="service-card" onclick="goToService('Mason')">
-        <span class="icon">🧱</span><p>Mason</p>
-      </div>
-      <div class="service-card" onclick="goToService('Gardener')">
-        <span class="icon">🌿</span><p>Gardener</p>
-      </div>
+      <button class="service-card" type="button" onclick="goToService('Plumber')">
+        <span class="icon">🔧</span><span class="service-name">Plumber</span>
+      </button>
+      <button class="service-card" type="button" onclick="goToService('Electrician')">
+        <span class="icon">⚡</span><span class="service-name">Electrician</span>
+      </button>
+      <button class="service-card" type="button" onclick="goToService('Carpenter')">
+        <span class="icon">🪚</span><span class="service-name">Carpenter</span>
+      </button>
+      <button class="service-card" type="button" onclick="goToService('Painter')">
+        <span class="icon">🖌️</span><span class="service-name">Painter</span>
+      </button>
+      <button class="service-card" type="button" onclick="goToService('Cleaning')">
+        <span class="icon">🧹</span><span class="service-name">Cleaning</span>
+      </button>
+      <button class="service-card" type="button" onclick="goToService('AC Repair')">
+        <span class="icon">❄️</span><span class="service-name">AC Repair</span>
+      </button>
+      <button class="service-card" type="button" onclick="goToService('Mason')">
+        <span class="icon">🧱</span><span class="service-name">Mason</span>
+      </button>
+      <button class="service-card" type="button" onclick="goToService('Gardener')">
+        <span class="icon">🌿</span><span class="service-name">Gardener</span>
+      </button>
     </div>
   </section>
 
   <!-- HOW IT WORKS -->
-  <section style="background:#fff; padding: 4rem 2rem;">
-    <div style="max-width:1100px; margin:0 auto;">
-      <h2 class="section-title" style="text-align:center">How It Works</h2>
-      <p class="section-subtitle" style="text-align:center">Explore the prototype in three simple steps</p>
-      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:2rem; margin-top:2rem;">
-        <div style="text-align:center; padding:1.5rem;">
-          <div style="font-size:3rem; margin-bottom:1rem;">🔍</div>
-          <h3 style="font-size:1.1rem; margin-bottom:0.5rem;">Search</h3>
-          <p style="color:var(--text-secondary); font-size:14px;">Filter the sample catalogue by service and city.</p>
-        </div>
-        <div style="text-align:center; padding:1.5rem;">
-          <div style="font-size:3rem; margin-bottom:1rem;">👤</div>
-          <h3 style="font-size:1.1rem; margin-bottom:0.5rem;">Choose</h3>
-          <p style="color:var(--text-secondary); font-size:14px;">Explore example profiles, prices and ratings.</p>
-        </div>
-        <div style="text-align:center; padding:1.5rem;">
-          <div style="font-size:3rem; margin-bottom:1rem;">📅</div>
-          <h3 style="font-size:1.1rem; margin-bottom:0.5rem;">Book</h3>
-          <p style="color:var(--text-secondary); font-size:14px;">Try the demo request flow. It does not contact a worker.</p>
-        </div>
+  <section class="how-section" id="how-it-works">
+    <div class="section-shell">
+      <div class="section-heading">
+        <div><span class="section-kicker">A SIMPLE WAY TO START</span><h2 class="section-title">How it works</h2></div>
+        <p class="section-subtitle">A clear path from finding a service to trying the demo request.</p>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card"><span class="step-number">01</span><span class="step-icon">⌕</span><h3>Search</h3><p>Filter the sample catalogue by service and city.</p></article>
+        <article class="step-card"><span class="step-number">02</span><span class="step-icon">◎</span><h3>Compare</h3><p>Review example profiles, hourly prices and ratings.</p></article>
+        <article class="step-card"><span class="step-number">03</span><span class="step-icon">✓</span><h3>Try the flow</h3><p>Explore a demo request. It does not contact a worker.</p></article>
       </div>
     </div>
   </section>
 
   <!-- FEATURED WORKERS -->
   <section class="services-section">
-    <h2 class="section-title">Top Rated Workers</h2>
-    <p class="section-subtitle">Example worker profiles from the demo catalogue</p>
+    <div class="section-heading">
+      <div><span class="section-kicker">A FIRST LOOK</span><h2 class="section-title">Featured profiles</h2></div>
+      <p class="section-subtitle">A few examples from the demo catalogue.</p>
+    </div>
     <div class="workers-grid" id="featured-workers"></div>
     <div style="text-align:center; margin-top:2rem;">
       <a href="user-dashboard.html" class="btn btn-primary btn-lg">View All Workers →</a>
     </div>
   </section>
 
-  <!-- WHY LABOURLINK -->
-  <section style="background: var(--primary); color:#fff; padding:4rem 2rem;">
-    <div style="max-width:1100px; margin:0 auto; text-align:center;">
-      <h2 style="font-size:1.8rem; font-weight:800; margin-bottom:0.5rem;">Why ServeNest?</h2>
-      <p style="opacity:0.85; margin-bottom:2.5rem;">We bridge the gap between skilled workers and homeowners across Karnataka</p>
-      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1.5rem;">
-        <div style="background:rgba(255,255,255,0.1); border-radius:var(--radius); padding:1.5rem;">
-          <div style="font-size:2rem; margin-bottom:0.75rem;">✅</div>
-          <h3 style="font-size:15px; margin-bottom:0.5rem;">Sample Profiles</h3>
-          <p style="font-size:13px; opacity:0.8;">The listed people and details are example data.</p>
-        </div>
-        <div style="background:rgba(255,255,255,0.1); border-radius:var(--radius); padding:1.5rem;">
-          <div style="font-size:2rem; margin-bottom:0.75rem;">⭐</div>
-          <h3 style="font-size:15px; margin-bottom:0.5rem;">Example Ratings</h3>
-          <p style="font-size:13px; opacity:0.8;">Ratings and reviews are provided for demonstration.</p>
-        </div>
-        <div style="background:rgba(255,255,255,0.1); border-radius:var(--radius); padding:1.5rem;">
-          <div style="font-size:2rem; margin-bottom:0.75rem;">⚡</div>
-          <h3 style="font-size:15px; margin-bottom:0.5rem;">Demo Requests</h3>
-          <p style="font-size:13px; opacity:0.8;">Booking actions are stored only in this browser.</p>
-        </div>
-        <div style="background:rgba(255,255,255,0.1); border-radius:var(--radius); padding:1.5rem;">
-          <div style="font-size:2rem; margin-bottom:0.75rem;">💰</div>
-          <h3 style="font-size:15px; margin-bottom:0.5rem;">Fair Pricing</h3>
-          <p style="font-size:13px; opacity:0.8;">Displayed hourly prices are examples, not quotes.</p>
-        </div>
-      </div>
+  <section class="why-section">
+    <div class="section-shell why-inner">
+      <div><span class="section-kicker">BUILT AROUND THE TASK</span><h2 class="section-title">Less guesswork.<br>More useful choices.</h2></div>
+      <p>ServeNest brings common home services into one simple browsing experience. This prototype uses sample data to demonstrate how the flow could work.</p>
+      <a href="#services" class="why-link">Explore services <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
   <!-- PROTOTYPE NOTICE -->
-  <section style="padding:2rem; background:#fff;">
-    <div class="card" style="max-width:900px; margin:0 auto;">
-      <h2 style="font-size:1.2rem; margin-bottom:0.5rem;">Prototype notice</h2>
-      <p style="color:var(--text-secondary); line-height:1.6;">Profiles, contact details, prices and ratings are sample data. Accounts and demo activity are stored in this browser only. This static prototype does not verify workers, share data across visitors, contact workers, or process payments.</p>
-    </div>
+  <section class="prototype-section">
+    <div class="prototype-notice"><span class="prototype-icon">i</span><div><strong>About this prototype</strong><p>Profiles, contact details, prices and ratings are sample data. Accounts and demo activity stay in this browser. No workers are verified or contacted, and no payments are processed.</p></div></div>
   </section>
 
   <!-- FOOTER -->
   <footer style="background:var(--primary-dark); color:rgba(255,255,255,0.75); padding:2rem; text-align:center;">
     <div style="font-size:18px; font-weight:800; color:#fff; margin-bottom:0.5rem;">Serve<span style="color:#F9CA24">Nest</span></div>
     <p style="font-size:13px;">A worker discovery and booking prototype for Karnataka</p>
-    <p style="font-size:12px; margin-top:1rem; opacity:0.5;">© 2026 ServeNest</p>
+    <p style="font-size:12px; margin-top:1rem; opacity:0.65;">© <span id="copyright-year"></span> ServeNest</p>
   </footer>
 
   <script src="app.js"></script>
   <script>
-    function searchWorkers() {
+    function searchWorkers(event) {
+      if (event) event.preventDefault();
       const service = document.getElementById("search-service").value;
       const location = document.getElementById("search-location").value.trim();
       let url = "user-dashboard.html";
@@ -198,6 +198,7 @@
     }
 
     renderFeaturedWorkers();
+    document.getElementById("copyright-year").textContent = new Date().getFullYear();
   </script>
 </body>
 </html>

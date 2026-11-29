@@ -144,17 +144,20 @@ function updateNavbar() {
   const user = getCurrentUser();
   const navUser = document.getElementById("nav-user");
   if (!navUser) return;
+  const homeLinks = document.getElementById("services")
+    ? `<a href="#services">Services</a><a href="#how-it-works">How it works</a>`
+    : `<a href="index.html#services">Browse services</a>`;
   if (user) {
     navUser.innerHTML = `
-      <a href="${user.role === 'worker' ? 'worker-dashboard.html' : user.role === 'admin' ? 'admin-dashboard.html' : 'user-dashboard.html'}">
-        👤 ${user.name.split(" ")[0]}
-      </a>
+      ${homeLinks}
+      <a href="${user.role === 'worker' ? 'worker-dashboard.html' : 'user-dashboard.html'}">My account</a>
       <a href="#" onclick="logout()" class="btn-nav">Logout</a>
     `;
   } else {
     navUser.innerHTML = `
-      <a href="login.html">Login</a>
-      <a href="login.html" class="btn-nav">Register</a>
+      ${homeLinks}
+      <a href="login.html">Sign in</a>
+      <a href="login.html?tab=register" class="btn-nav">Create account</a>
     `;
   }
 }

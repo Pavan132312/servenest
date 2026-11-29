@@ -270,6 +270,9 @@
 
     // Auto-redirect if already logged in
     const existing = getCurrentUser();
+    if (new URLSearchParams(window.location.search).get("tab") === "register") {
+      switchTab("register");
+    }
     if (existing) {
       if (existing.role === "admin")  window.location.href = "admin-dashboard.html";
       else if (existing.role === "worker") window.location.href = "worker-dashboard.html";
