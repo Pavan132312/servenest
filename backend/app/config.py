@@ -2,6 +2,7 @@ from functools import lru_cache
 
 from pydantic import SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from sqlalchemy.engine import make_url
 
 
 class Settings(BaseSettings):
@@ -37,6 +38,14 @@ class Settings(BaseSettings):
     @property
     def allowed_hosts(self) -> list[str]:
         return [host.strip() for host in self.trusted_hosts.split(",") if host.strip()]
+
+    @property
+    def sqlalchemy_database_url(self) -> str:
+        """Use the installed pure-Python MySQL driver for generic mysql:// URLs."""
+        url = make_url(self.database_url.get_secret_value())
+        if url.drivername == "mysql":
+            url = url.set(drivername="mysql+pymysql")
+        return url.render_as_string(hide_password=False)
 
 
 @lru_cache

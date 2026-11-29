@@ -12,7 +12,7 @@ class Base(DeclarativeBase):
 
 settings = get_settings()
 engine = create_engine(
-    settings.database_url.get_secret_value(),
+    settings.sqlalchemy_database_url,
     pool_pre_ping=True,
     pool_recycle=1800,
     echo=False,

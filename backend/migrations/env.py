@@ -6,7 +6,7 @@ from app.config import get_settings
 from app.db import Base
 
 config = context.config
-config.set_main_option("sqlalchemy.url", get_settings().database_url.get_secret_value().replace("%", "%%"))
+config.set_main_option("sqlalchemy.url", get_settings().sqlalchemy_database_url.replace("%", "%%"))
 target_metadata = Base.metadata
 
 def run_migrations_offline():

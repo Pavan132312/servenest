@@ -62,6 +62,32 @@ pip install --no-binary=sqlalchemy -e ".[dev]"
 
 The API tests use a temporary SQLite database and do not modify the configured MySQL database.
 
+## Deploy to Railway
+
+The repository includes a production Docker build and Railway configuration. Railway can build from the GitHub repository and will run Alembic migrations before deploying the app. The Docker image serves the React build and FastAPI from the same origin.
+
+1. Push the repository to GitHub and connect that repository to a new Railway project.
+2. Add a MySQL service to the same Railway project.
+3. In the app service variables, set:
+
+   ```dotenv
+   APP_ENV=production
+   APP_ORIGIN=https://YOUR-APP.up.railway.app
+   APP_SECRET_KEY=<a unique random secret with at least 32 characters>
+   COOKIE_SECURE=true
+   TRUSTED_HOSTS=YOUR-APP.up.railway.app
+   DATABASE_URL=${{MySQL.MYSQL_URL}}
+   ```
+
+   Replace `MySQL` with the exact name of your Railway MySQL service and replace the app host after Railway generates it. Railway's `mysql://` connection URL is adapted to the installed PyMySQL driver by the app.
+4. Generate a public HTTPS domain in the app service settings. Keep MySQL private to the Railway project.
+5. Review Railway's usage and billing page before enabling a paid plan. The Hobby plan currently has a $5 monthly minimum, and resource use above its included $5 credit is charged separately.
+6. After the deployment is healthy, open the generated domain and check `/api/health` returns `{"status":"ok"}`.
+
+Create the first administrator after deployment by running `python -m app.cli admin@example.com "ServeNest Admin"` in the app service shell. The command prompts for a password; do not add an admin password to service variables or source control.
+
+Railway's free plan and limits can change. Check current [Railway pricing](https://railway.com/pricing) before creating services. The existing GitHub Pages URL remains the static prototype; the new hosted app will use its Railway domain unless a custom domain is configured.
+
 To create the first administrator, run from `backend` after migration:
 
 ```powershell
