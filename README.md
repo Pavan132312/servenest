@@ -34,7 +34,8 @@ docker compose up -d mysql
 cd backend
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -e .
+$env:DISABLE_SQLALCHEMY_CEXT = "1"
+pip install --no-binary=sqlalchemy -e .
 alembic upgrade head
 uvicorn app.main:app --reload
 ```
@@ -48,6 +49,8 @@ npm run dev
 ```
 
 Open <http://127.0.0.1:5173>. Vite forwards `/api` requests to FastAPI on port 8000. API docs are available at <http://127.0.0.1:8000/api/docs> during development.
+
+The SQLAlchemy install above uses its supported pure-Python fallback so it also works where Windows Application Control blocks downloaded native extensions.
 
 To create the first administrator, run from `backend` after migration:
 
