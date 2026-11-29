@@ -3,11 +3,13 @@
 !.env.example
 __pycache__/
 *.py[cod]
+*.egg-info/
 .venv/
 venv/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+backend/work-temp/
 node_modules/
 frontend/dist/
 coverage/
